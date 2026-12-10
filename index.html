@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f1eb">
+  <meta name="description" content="AMG Fitness Club. Training for strength, energy, and whatever comes next.">
+  <title>AMG Fitness Club | Train with intent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231e;
+      --paper: #f2f1eb;
+      --white: #fffefa;
+      --orange: #e85a35;
+      --green: #c9ef5b;
+      --muted: #6c746f;
+      --line: rgba(23, 35, 30, .17);
+      --display: "Barlow Condensed", Impact, sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .shell { width: min(1320px, calc(100% - 64px)); margin-inline: auto; }
+
+    .site-header { height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; letter-spacing: .04em; }
+    .brand-mark { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; object-fit: cover; }
+    .brand span:last-child { line-height: 1.05; }
+    .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+    .main-nav { display: flex; align-items: center; gap: 34px; font-size: 12px; font-weight: 700; }
+    .main-nav a:not(.button):hover { color: var(--orange); }
+    .button { min-height: 46px; padding: 0 20px; border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: var(--orange); color: white; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+    .button:hover { background: var(--green); color: var(--ink); transform: translateY(-2px); }
+    .button--dark { background: var(--ink); }
+    .button--light { background: var(--white); color: var(--ink); }
+    .button--light:hover { background: var(--green); }
+    .arrow { font-size: 17px; line-height: 0; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; font-size: 20px; cursor: pointer; }
+
+    .hero { position: relative; min-height: min(690px, calc(100svh - 100px)); min-height: clamp(570px, calc(100svh - 100px), 720px); overflow: hidden; background: #394039; color: white; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 22, 18, .83) 0%, rgba(13, 22, 18, .47) 48%, rgba(13, 22, 18, .04) 100%), linear-gradient(0deg, rgba(13, 22, 18, .48), transparent 40%), url("assets/amg-gym-floor.jpg") center 48% / cover; transform: scale(1.02); animation: hero-arrive 1.1s ease-out both; }
+    .hero-inner { position: relative; z-index: 1; min-height: inherit; padding: 76px 7.2% 28px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 27px; height: 2px; background: var(--green); }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 760px; margin-bottom: 17px; font-family: var(--display); font-size: clamp(78px, 11vw, 154px); font-weight: 800; line-height: .78; letter-spacing: .005em; text-transform: uppercase; }
+    .hero h1 span { color: var(--green); }
+    .hero-copy { max-width: 410px; margin-bottom: 27px; color: rgba(255,255,255,.82); font-size: 14px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-meta { width: 100%; margin-top: auto; padding-top: 58px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; color: rgba(255,255,255,.85); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .hero-meta strong { color: white; font-family: var(--display); font-size: 25px; letter-spacing: .03em; }
+    .scroll-cue { display: flex; align-items: center; gap: 12px; }
+    .scroll-cue::before { content: ""; width: 37px; height: 1px; background: var(--green); }
+
+    .ticker { overflow: hidden; background: var(--green); }
+    .ticker-track { min-width: max-content; padding: 14px 0; display: flex; align-items: center; gap: 30px; font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .ticker-track span:nth-child(even) { color: var(--orange); font-size: 13px; }
+    .section { padding: 108px 0; }
+    .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
+    .section-heading h2 { max-width: 650px; margin: 0; font-family: var(--display); font-size: clamp(52px, 7vw, 88px); font-weight: 700; line-height: .87; text-transform: uppercase; }
+    .section-heading p { max-width: 310px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .training-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .training-card { min-height: 390px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 27px; color: white; background: #46504a; }
+    .training-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 19, 14, .83), transparent 78%), var(--image) center / cover; transition: transform .5s; }
+    .training-card:hover::before { transform: scale(1.05); }
+    .training-card > * { position: relative; }
+    .card-index { position: absolute; top: 24px; left: 25px; color: var(--green); font-family: var(--display); font-size: 21px; }
+    .training-card h3 { margin: 0 0 8px; font-family: var(--display); font-size: 42px; line-height: .9; text-transform: uppercase; }
+    .training-card p { max-width: 280px; margin: 0; color: rgba(255,255,255,.77); font-size: 12px; line-height: 1.6; }
+
+    .manifesto { padding: 0 0 108px; }
+    .manifesto-inner { min-height: 420px; padding: 62px 7%; display: grid; grid-template-columns: 1fr .75fr; align-items: center; gap: 45px; background: var(--ink); color: var(--white); }
+    .manifesto h2 { margin: 0; font-family: var(--display); font-size: clamp(57px, 8vw, 104px); line-height: .81; text-transform: uppercase; }
+    .manifesto h2 span { color: var(--green); }
+    .manifesto-copy { max-width: 360px; justify-self: end; }
+    .manifesto-copy p { margin-bottom: 22px; color: rgba(255,255,255,.75); font-size: 14px; line-height: 1.8; }
+    .manifesto-copy .eyebrow { margin-bottom: 18px; }
+
+    .membership { padding: 0 0 112px; }
+    .membership-row { padding: 22px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 70px 1fr 1.1fr auto; align-items: center; gap: 20px; }
+    .membership-row:last-child { border-bottom: 1px solid var(--line); }
+    .membership-number { color: var(--orange); font-family: var(--display); font-size: 25px; }
+    .membership-row h3 { margin: 0; font-family: var(--display); font-size: 34px; line-height: 1; text-transform: uppercase; }
+    .membership-row p { max-width: 360px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .text-link { padding: 9px 0; border: 0; border-bottom: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+    .text-link:hover { color: var(--orange); border-color: var(--orange); }
+
+    .visit { background: var(--orange); color: var(--white); }
+    .visit-inner { padding: 75px 0; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+    .visit h2 { max-width: 660px; margin: 0; font-family: var(--display); font-size: clamp(54px, 8vw, 100px); line-height: .82; text-transform: uppercase; }
+    .visit h2 span { color: var(--green); }
+    .visit .button { flex: 0 0 auto; }
+
+    footer { padding: 30px 0; background: var(--ink); color: white; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-note { color: rgba(255,255,255,.6); font-size: 10px; }
+    .footer-links { display: flex; gap: 22px; font-size: 10px; font-weight: 700; }
+    .footer-links a:hover { color: var(--green); }
+
+    dialog { width: min(480px, calc(100% - 32px)); padding: 0; border: 0; background: var(--paper); color: var(--ink); box-shadow: 0 22px 90px rgba(0,0,0,.35); }
+    dialog::backdrop { background: rgba(13, 22, 18, .76); backdrop-filter: blur(3px); }
+    .dialog-inner { position: relative; padding: 36px; }
+    .dialog-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border: 1px solid var(--line); background: transparent; font-size: 20px; cursor: pointer; }
+    .dialog-inner h2 { margin: 0 30px 10px 0; font-family: var(--display); font-size: 50px; line-height: .9; text-transform: uppercase; }
+    .dialog-inner > p { margin-bottom: 23px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .form-field { margin-bottom: 14px; display: grid; gap: 6px; }
+    .form-field label { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .form-field input, .form-field select { width: 100%; height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: var(--white); color: var(--ink); font-size: 13px; }
+    .dialog-inner form .button { width: 100%; margin-top: 5px; }
+    .success-state { display: none; padding: 18px 0 4px; }
+    .success-state.is-visible { display: block; }
+    .success-state p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .success-state strong { color: var(--ink); }
+    .form-content.is-hidden { display: none; }
+
+    @keyframes hero-arrive { from { transform: scale(1.07); opacity: .7; } to { transform: scale(1.02); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 36px, 600px); }
+      .site-header { height: 70px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .main-nav { position: absolute; z-index: 5; top: 62px; left: 18px; right: 18px; padding: 18px; border: 1px solid var(--line); display: none; align-items: stretch; flex-direction: column; gap: 0; background: var(--paper); box-shadow: 0 18px 32px rgba(23,35,30,.12); }
+      .main-nav.is-open { display: flex; }
+      .main-nav a:not(.button) { padding: 13px 3px; border-bottom: 1px solid var(--line); }
+      .main-nav .button { margin-top: 14px; }
+      .hero { min-height: 680px; min-height: min(760px, calc(100svh - 70px)); }
+      .hero::before { background-position: 58% center; background-image: linear-gradient(90deg, rgba(13,22,18,.76), rgba(13,22,18,.24)), linear-gradient(0deg, rgba(13,22,18,.68), transparent 55%), url("assets/amg-gym-floor.jpg"); }
+      .hero-inner { padding: 65px 24px 23px; }
+      .hero h1 { font-size: clamp(75px, 18vw, 120px); }
+      .hero-copy { max-width: 330px; font-size: 13px; }
+      .hero-meta { padding-top: 40px; align-items: flex-start; }
+      .hero-meta strong { display: block; font-size: 21px; }
+      .scroll-cue { max-width: 100px; line-height: 1.5; }
+      .section { padding: 76px 0; }
+      .section-heading { display: block; margin-bottom: 28px; }
+      .section-heading h2 { margin-bottom: 16px; font-size: 62px; }
+      .section-heading p { max-width: 370px; }
+      .training-grid { grid-template-columns: 1fr; gap: 10px; }
+      .training-card { min-height: 330px; }
+      .manifesto { padding-bottom: 75px; }
+      .manifesto-inner { min-height: 0; padding: 45px 28px; grid-template-columns: 1fr; gap: 30px; }
+      .manifesto h2 { font-size: clamp(60px, 15vw, 88px); }
+      .manifesto-copy { justify-self: start; }
+      .membership { padding-bottom: 78px; }
+      .membership-row { grid-template-columns: 34px 1fr auto; gap: 12px; padding: 18px 0; }
+      .membership-row p { grid-column: 2 / 4; grid-row: 2; }
+      .membership-row h3 { font-size: 29px; }
+      .membership-number { font-size: 21px; }
+      .visit-inner { padding: 54px 0; align-items: flex-start; flex-direction: column; }
+      .visit h2 { font-size: clamp(59px, 15vw, 88px); }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 15px; }
+      .footer-links { flex-wrap: wrap; }
+    }
+    @media (max-width: 380px) {
+      .hero-actions { align-items: stretch; flex-direction: column; width: min(100%, 240px); }
+      .hero-meta { font-size: 9px; }
+      .membership-row { grid-template-columns: 26px 1fr auto; gap: 9px; }
+      .membership-row h3 { font-size: 25px; }
+      .text-link { font-size: 9px; letter-spacing: .07em; }
+      .dialog-inner { padding: 29px 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="brand" href="#home" aria-label="AMG Fitness Club home">
+      <img class="brand-mark" src="assets/amg-instagram-logo.jpg" alt="">
+      <span>AMG<small>FITNESS CLUB</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#training">Training</a>
+      <a href="#approach">Our approach</a>
+      <a href="#membership">Membership</a>
+      <button class="button js-open-dialog" type="button">Plan a visit <span class="arrow">↗</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="eyebrow">A stronger kind of everyday</p>
+        <h1 id="hero-title">Train<br>with <span>intent.</span></h1>
+        <p class="hero-copy">A place to build strength, find your rhythm, and keep showing up. Your next chapter starts with one session.</p>
+        <div class="hero-actions">
+          <button class="button js-open-dialog" type="button">Come see the club <span class="arrow">↗</span></button>
+          <a class="button button--light" href="#training">Explore training <span class="arrow">↓</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>Move better.</strong> Feel more like you.</div>
+          <div class="scroll-cue">Scroll to find your training</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Strength</span><span>✳</span><span>Energy</span><span>✳</span><span>Consistency</span><span>✳</span><span>Community</span><span>✳</span><span>Strength</span><span>✳</span><span>Energy</span><span>✳</span><span>Consistency</span><span>✳</span><span>Community</span><span>✳</span></div></div>
+
+    <section class="section shell" id="training">
+      <div class="section-heading">
+        <div><p class="eyebrow">Find your way in</p><h2>Training for<br>real life.</h2></div>
+        <p>Every goal has a starting point. Choose the kind of training that feels right today, then build from there.</p>
+      </div>
+      <div class="training-grid">
+        <article class="training-card" style="--image: url('assets/amg-strength.jpg')">
+          <span class="card-index">01 / BUILD</span><h3>Strength<br>training</h3><p>Get comfortable with the fundamentals and grow stronger at your own pace.</p>
+        </article>
+        <article class="training-card" style="--image: url('assets/amg-group-training.jpg')">
+          <span class="card-index">02 / MOVE</span><h3>Group<br>sessions</h3><p>Bring good energy, find your people, and make movement part of your week.</p>
+        </article>
+        <article class="training-card" style="--image: url('assets/amg-coaching.jpg')">
+          <span class="card-index">03 / FOCUS</span><h3>Personal<br>coaching</h3><p>Get thoughtful guidance shaped around your goals and where you are now.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="manifesto shell" id="approach">
+      <div class="manifesto-inner">
+        <div><p class="eyebrow">The AMG mindset</p><h2>Progress<br>over <span>perfect.</span></h2></div>
+        <div class="manifesto-copy"><p>Fitness isn't a finish line. It's the small, repeatable choices that help you feel stronger in your own life. We're here for all of them.</p><button class="button button--light js-open-dialog" type="button">Start a conversation <span class="arrow">↗</span></button></div>
+      </div>
+    </section>
+
+    <section class="membership shell" id="membership">
+      <div class="section-heading">
+        <div><p class="eyebrow">Make it yours</p><h2>Your pace.<br>Your plan.</h2></div>
+        <p>Tell us what you want from training. We'll help you find a membership and routine that fit.</p>
+      </div>
+      <div class="membership-row"><span class="membership-number">01</span><h3>Find your fit</h3><p>Talk through your goals, experience, and what you want your week to look like.</p><button class="text-link js-open-dialog" type="button">Let's talk ↗</button></div>
+      <div class="membership-row"><span class="membership-number">02</span><h3>Build your routine</h3><p>Explore strength training, group sessions, or coaching with a team member.</p><button class="text-link js-open-dialog" type="button">Explore options ↗</button></div>
+      <div class="membership-row"><span class="membership-number">03</span><h3>Get started</h3><p>Take the first step, keep it consistent, and make the club part of your life.</p><button class="text-link js-open-dialog" type="button">Plan a visit ↗</button></div>
+    </section>
+
+    <section class="visit"><div class="visit-inner shell"><h2>Ready to<br>feel <span>stronger?</span></h2><button class="button button--dark js-open-dialog" type="button">Plan your first visit <span class="arrow">↗</span></button></div></section>
+  </main>
+
+  <footer><div class="footer-inner shell"><a class="brand" href="#home"><img class="brand-mark" src="assets/amg-instagram-logo.jpg" alt=""><span>AMG<small>FITNESS CLUB</small></span></a><span class="footer-note">Train with intent. Show up for yourself.</span><nav class="footer-links" aria-label="Footer navigation"><a href="#training">Training</a><a href="#membership">Membership</a><a href="https://www.instagram.com/amg_fitnessclub1/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><button class="text-link js-open-dialog" type="button" style="color: white; border-color: rgba(255,255,255,.6)">Contact ↗</button></nav></div></footer>
+
+  <dialog id="visit-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+      <div class="form-content">
+        <p class="eyebrow">Your next step</p>
+        <h2 id="dialog-title">Let's get you moving.</h2>
+        <p>Leave your details and what you're interested in. Our team can help you take it from here.</p>
+        <form id="visit-form">
+          <div class="form-field"><label for="visitor-name">Your name</label><input id="visitor-name" name="name" autocomplete="name" required></div>
+          <div class="form-field"><label for="visitor-email">Email address</label><input id="visitor-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-field"><label for="visitor-interest">I'm interested in</label><select id="visitor-interest" name="interest"><option>Finding the right membership</option><option>Strength training</option><option>Group sessions</option><option>Personal coaching</option><option>Visiting the club</option></select></div>
+          <button class="button" type="submit">Send visit request <span class="arrow">↗</span></button>
+        </form>
+      </div>
+      <div class="success-state" role="status" aria-live="polite"><p class="eyebrow">Request ready</p><h2>Thanks, <span id="success-name">friend</span>.</h2><p>Your visit request has been prepared. Connect this form to your club's inbox to receive submissions.</p></div>
+    </div>
+  </dialog>
+
+  <script>
+    const dialog = document.querySelector("#visit-dialog");
+    const form = document.querySelector("#visit-form");
+    const formContent = document.querySelector(".form-content");
+    const successState = document.querySelector(".success-state");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector(".main-nav");
+
+    document.querySelectorAll(".js-open-dialog").forEach((button) => {
+      button.addEventListener("click", () => dialog.showModal());
+    });
+    document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.textContent = "☰";
+      });
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#success-name").textContent = form.elements.name.value.trim().split(/\s+/)[0];
+      formContent.classList.add("is-hidden");
+      successState.classList.add("is-visible");
+    });
+    dialog.addEventListener("close", () => {
+      form.reset();
+      formContent.classList.remove("is-hidden");
+      successState.classList.remove("is-visible");
+    });
+  </script>
+</body>
+</html>
